@@ -16,7 +16,7 @@ configurations {
 
 dependencies {
     doclava project(':doclava')
-    compile project(':testing-support-lib')
+    compile project(':test-runner')
 }
 
 apply from: "../testing/publish.gradle"
