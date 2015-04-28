@@ -8,6 +8,10 @@ android {
     defaultConfig {
         minSdkVersion 21
     }
+
+    packagingOptions {
+        exclude 'LICENSE.txt'
+    }
 }
 
 configurations {
