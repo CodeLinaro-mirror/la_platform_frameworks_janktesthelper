@@ -20,8 +20,8 @@ import android.app.Activity;
 import android.app.Instrumentation;
 import android.os.Bundle;
 import android.support.test.InstrumentationRegistry;
-import android.support.test.jank.internal.JankMonitorFactory;
 import android.support.test.jank.internal.JankMonitor;
+import android.support.test.jank.internal.JankMonitorFactory;
 import android.support.test.runner.AndroidJUnitRunner;
 import android.test.InstrumentationTestCase;
 import android.test.InstrumentationTestRunner;
@@ -89,13 +89,13 @@ public class JankTestBase extends InstrumentationTestCase {
         Method afterLoop  = resolveMethod(annotation.afterLoop());
         Method afterTest  = resolveAfterTest(annotation.afterTest());
 
-        // Get the appropriate JankMonitors for the test type
-        JankMonitorFactory factory = new JankMonitorFactory(getInstrumentation().getUiAutomation());
-        List<JankMonitor> monitors = factory.getJankMonitors(testMethod);
-        assertTrue("No monitors configured for this test", monitors.size() > 0);
-
         // Test setup
         beforeTest.invoke(this, (Object[])null);
+
+        // Get the appropriate JankMonitors for the test type
+        JankMonitorFactory factory = new JankMonitorFactory(getInstrumentation().getUiAutomation());
+        List<JankMonitor> monitors = factory.getJankMonitors(testMethod, this);
+        assertTrue("No monitors configured for this test", monitors.size() > 0);
 
         // Execute the test several times according to the "iteration" parameter
         int iterations = Integer.valueOf(getArguments().getString("iterations",
@@ -117,8 +117,9 @@ public class JankTestBase extends InstrumentationTestCase {
                 int numFrames = monitor.stopIteration();
 
                 // Fail the test if we didn't get enough frames
-                assertTrue(String.format("Too few frames received. Expected: %d, Received: %d.",
-                        annotation.expectedFrames(), numFrames),
+                assertTrue(String.format(
+                        "Too few frames received. Monitor: %s, Expected: %d, Received: %d.",
+                        monitor.getClass().getSimpleName(), annotation.expectedFrames(), numFrames),
                         numFrames >= annotation.expectedFrames());
             }
 

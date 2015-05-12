@@ -25,7 +25,10 @@ import java.lang.annotation.Target;
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.METHOD)
 public @interface GfxMonitor {
-    /** The name of the process to monitor */
+    /**
+     * The name of the process to monitor. Alternatively, if the name begins with '#', it specifies
+     * a method that takes no parameters and returns string as the process name to monitor.
+     * */
     String processName();
 
     public static final String KEY_AVG_NUM_JANKY = "gfx-avg-jank";
