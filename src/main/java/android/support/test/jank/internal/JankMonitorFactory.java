@@ -32,6 +32,7 @@ import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.List;
 
+/** @hide */
 public class JankMonitorFactory {
 
     private static String TAG = "JankTestHelper";

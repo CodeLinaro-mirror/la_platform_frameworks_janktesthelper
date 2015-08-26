@@ -16,6 +16,7 @@
 
 package android.support.test.jank;
 
+import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -24,11 +25,12 @@ import java.lang.annotation.Target;
 /** Annotation used to configure a gfx monitor. */
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.METHOD)
+@Documented
 public @interface GfxMonitor {
     /**
      * The name of the process to monitor. Alternatively, if the name begins with '#', it specifies
      * a method that takes no parameters and returns string as the process name to monitor.
-     * */
+     */
     String processName();
 
     public static final String KEY_AVG_NUM_JANKY = "gfx-avg-jank";

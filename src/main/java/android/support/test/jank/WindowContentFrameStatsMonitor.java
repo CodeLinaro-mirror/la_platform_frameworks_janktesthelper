@@ -21,7 +21,10 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/** Annotation used to configure a window content frame monitor. */
+/**
+ * Annotation used to configure a window content frame monitor.
+ * @hide
+ */
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.METHOD)
 public @interface WindowContentFrameStatsMonitor {

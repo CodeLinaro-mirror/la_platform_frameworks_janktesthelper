@@ -78,6 +78,9 @@ public class JankTestBase extends InstrumentationTestCase {
         return mCurrentIteration;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     protected final void runTest() throws Throwable {
 

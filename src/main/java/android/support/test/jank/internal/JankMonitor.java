@@ -18,6 +18,7 @@ package android.support.test.jank.internal;
 
 import android.os.Bundle;
 
+/** @hide */
 public interface JankMonitor {
     public abstract void startIteration() throws Throwable;
 

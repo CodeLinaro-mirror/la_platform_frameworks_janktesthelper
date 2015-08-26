@@ -16,6 +16,7 @@
 
 package android.support.test.jank;
 
+import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -24,6 +25,7 @@ import java.lang.annotation.Target;
 /** Annotation used to configure a jank test method. */
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.METHOD)
+@Documented
 public @interface JankTest {
 
     /** The minimum number of frames expected */
