@@ -1,7 +1,7 @@
 apply plugin: 'android-library'
 
 group = 'com.android.support.test.janktesthelper'
-version = '0.1'
+version = '1.0.0'
 
 // Android Library configuration
 android {
