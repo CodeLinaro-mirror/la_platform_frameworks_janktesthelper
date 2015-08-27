@@ -6,7 +6,7 @@ version = '1.0.0'
 // Android Library configuration
 android {
     defaultConfig {
-        minSdkVersion 21
+        minSdkVersion 23
     }
 
     packagingOptions {
