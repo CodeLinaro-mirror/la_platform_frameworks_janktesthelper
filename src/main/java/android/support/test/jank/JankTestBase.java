@@ -82,7 +82,7 @@ public class JankTestBase extends InstrumentationTestCase {
      * {@inheritDoc}
      */
     @Override
-    protected final void runTest() throws Throwable {
+    protected void runTest() throws Throwable {
 
         // Resolve test methods
         Method testMethod = resolveMethod(getName());
